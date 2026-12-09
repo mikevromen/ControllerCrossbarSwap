@@ -65,7 +65,10 @@ local LAYOUT = [=[
 		barFrame:SetWidth(self:GetAttribute("bar-width-" .. focus))
 		barFrame:SetHeight(self:GetAttribute("bar-height-" .. focus))
 		barFrame:SetFrameLevel(self:GetAttribute("bar-level-" .. focus))
-		barFrame:SetAlpha((targeting and slotName == "top") and 0 or 1)
+		-- Alpha, not Hide: the frames stay protected and keep their bindings; a held trigger makes its bar
+		-- the expanded one, so it shows again ("Hidden" inactive bar size).
+		local hidden = (targeting and slotName == "top") or (focus == "collapsed" and self:GetAttribute("inactive-hidden"))
+		barFrame:SetAlpha(hidden and 0 or 1)
 
 		for i = 1, 8 do
 			local button = self:GetFrameRef("button-" .. name .. "-" .. i)
@@ -375,6 +378,7 @@ function Bars:SetupSecureLayout(header)
 	end
 	header:SetAttribute("rotate", CCS.db.rotateBars or nil)
 	header:SetAttribute("inactive-scale", self:GetInactiveScale())
+	header:SetAttribute("inactive-hidden", self:GetInactiveSize().hidden or nil)
 	header:SetAttribute("Layout", LAYOUT)
 	self.header = header
 
@@ -396,15 +400,21 @@ Bars.INACTIVE_SIZES = {
 	{ key = "normal", label = "Normal", scale = 1 },
 	{ key = "small", label = "Small", scale = 0.85 },
 	{ key = "smaller", label = "Smaller", scale = 0.7 },
+	-- Only the active bar shows; a held trigger still brings its bar up (it becomes the active bar).
+	{ key = "hidden", label = "Hidden", scale = 1, hidden = true },
 }
 
-function Bars:GetInactiveScale()
+function Bars:GetInactiveSize()
 	for _, size in ipairs(self.INACTIVE_SIZES) do
 		if size.key == CCS.db.inactiveBarSize then
-			return size.scale
+			return size
 		end
 	end
-	return 1
+	return self.INACTIVE_SIZES[1]
+end
+
+function Bars:GetInactiveScale()
+	return self:GetInactiveSize().scale
 end
 
 -- Out of combat only (called from the options window).
@@ -413,6 +423,7 @@ function Bars:ApplyInactiveScale()
 		return
 	end
 	self.header:SetAttribute("inactive-scale", self:GetInactiveScale())
+	self.header:SetAttribute("inactive-hidden", self:GetInactiveSize().hidden or nil)
 	self.header:Execute([[ self:RunAttribute("Layout") ]])
 end
 
