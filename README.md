@@ -39,7 +39,7 @@ In the options window, use the D-pad to move, A to change a setting and B to clo
 | Show bar icons | Shows an icon above your bars, so you can always find them | On |
 | ↳ Default bar icon | Icon for the default bar: none, gold star, numbers 1–3, raid markers, crossed swords, sword, checkmark or gold crest | Gold star |
 | ↳ LT / RT / LT+RT bar icon | The same choice for each of the other bars | None |
-| Size of inactive bars | Make the bars you're not using smaller: Normal, Small or Smaller | Normal |
+| Size of inactive bars | Make the bars you're not using smaller (Normal, Small, Smaller), or hide them so only the active bar shows. Holding a trigger still shows that bar | Normal |
 | Stance and form bar (experimental) | In a stance, form or stealth, the bar Blizzard uses for stance actions (your RT bar by default) shows that stance's abilities | Off |
 | Pet bar (experimental) | With a pet, the bar Blizzard uses for pet actions shows them (by default the default bar on page 4) | Off |
 | Class action buttons (experimental) | Shows the LB+LT / RB+RT class buttons next to the bottom bar | Off |

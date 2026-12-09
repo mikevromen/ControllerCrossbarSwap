@@ -54,6 +54,13 @@ function Debug:PrintStatus()
 		local focused = frameControls.focusedFrame
 		CCS.Print(("uiFocused=%s  shownFrames=%d  focusedFrame=%s"):format(OnOff(frameControls.isUIFocused),
 			frameControls.shownFrames and #frameControls.shownFrames or 0, focused and (focused:GetName() or "?") or "-"))
+		-- Each entry with its real visibility: a hidden one is a leftover that breaks Blizzard's radial / UI focus.
+		for index, frame in ipairs(frameControls.shownFrames or {}) do
+			local name = frame.GetName and frame:GetName() or tostring(frame)
+			local parent = frame.GetParent and frame:GetParent()
+			CCS.Print(("  shown[%d] = %s (parent %s, visible=%s)"):format(index, tostring(name),
+				parent and (parent:GetName() or "?") or "-", OnOff(frame.IsVisible and frame:IsVisible())))
+		end
 	end
 end
 

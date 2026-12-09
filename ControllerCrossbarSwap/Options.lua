@@ -95,7 +95,7 @@ local ROWS = {
 		type = "choice",
 		key = "inactiveBarSize",
 		label = "Size of inactive bars",
-		tooltip = "Shrinks the bars that are not active, so the active bar stands out more. The active bar always stays full size.",
+		tooltip = "Shrinks the bars that are not active, so the active bar stands out more. The active bar always stays full size. Hidden shows only the active bar: holding a trigger still shows (and uses) that trigger's bar.",
 		choices = CCS.Bars.INACTIVE_SIZES,
 		onChange = function() CCS.Bars:ApplyInactiveScale() end,
 	},
